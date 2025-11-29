@@ -17,7 +17,7 @@ export function Task3App() {
 	const [order, setOrder] = useState(false);
 	const handleOrder = () => setOrder(!order);
 
-	const [searchText, setSearchText] = useState("");
+	const [searchText, setSearchText] = useState('');
 	const delayedSetSearchText = debounce((newValue) => setSearchText(newValue), 300);
 	const searchOnChange = ({ target }) => delayedSetSearchText(target.value);
 
@@ -87,24 +87,23 @@ export function Task3App() {
 
 							<h1 className={styles.todosHeader}>
 								Список дел:
-								<button
-									className={styles.button}
-									onClick={handleOrder}
-								>
+								<button className={styles.button} onClick={handleOrder}>
 									Сортировка по алфавиту
 								</button>
 							</h1>
 
 							<ul className={styles.todoList}>
-								{Object.entries(searchText ? filteredTodos : todos).map(([id, { title }]) => (
-									<Todo
-										key={id}
-										id={id}
-										title={title}
-										initiateDeleting={initiateDeleting}
-										initiateUpdating={initiateUpdating}
-									/>
-								))}
+								{Object.entries(searchText ? filteredTodos : todos).map(
+									([id, { title }]) => (
+										<Todo
+											key={id}
+											id={id}
+											title={title}
+											initiateDeleting={initiateDeleting}
+											initiateUpdating={initiateUpdating}
+										/>
+									),
+								)}
 							</ul>
 						</div>
 					)}

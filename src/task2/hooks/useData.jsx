@@ -1,11 +1,11 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 
 export const useData = (order, searchText) => {
 	const [todos, setTodos] = useState([]);
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState(null);
 
-	const fetchData = useCallback(async () => {
+	const fetchData = async () => {
 		setIsLoading(true);
 		let params = [];
 		if (order) {
@@ -26,7 +26,7 @@ export const useData = (order, searchText) => {
 			setError(error.message);
 			setIsLoading(false);
 		}
-	}, [order, searchText]);
+	};
 
 	const createTodo = async (payload) => {
 		setIsLoading(true);
@@ -84,7 +84,7 @@ export const useData = (order, searchText) => {
 
 	useEffect(() => {
 		fetchData();
-	}, [fetchData]);
+	}, [order, searchText]);
 
 	return {
 		todos,

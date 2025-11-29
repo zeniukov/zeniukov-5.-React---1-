@@ -1,5 +1,14 @@
 import { useEffect, useState } from 'react';
-import { query, get, orderByChild, ref, onValue, push, update, remove } from 'firebase/database';
+import {
+	query,
+	get,
+	orderByChild,
+	ref,
+	onValue,
+	push,
+	update,
+	remove,
+} from 'firebase/database';
 import { db } from '../firebase';
 
 export const useData = (order, searchText) => {
@@ -8,41 +17,41 @@ export const useData = (order, searchText) => {
 	const [isLoading, setIsLoading] = useState(true);
 	const [error, setError] = useState(null);
 	const todosDbRef = ref(db, 'todos');
-	const sortedTodosDb = query(ref(db, 'todos'), orderByChild('title'))
+	const sortedTodosDb = query(ref(db, 'todos'), orderByChild('title'));
 
 	const fetchData = async () => {
 		if (!order) {
 			return onValue(
 				todosDbRef,
 				(snapshot) => {
-					setTodos(snapshot.val() || {}),
-					setIsLoading(false);
+					(setTodos(snapshot.val() || {}), setIsLoading(false));
 				},
 				(error) => {
 					console.error('Ошибка при получении данных:', error.message);
 					setError(error.message);
 					setIsLoading(false);
-				}
-			)} else {
-				try {
-					const snapshot = await get(sortedTodosDb);
-					if (snapshot.exists()) {
-						const sortedTodos = {};
-						snapshot.forEach((childSnapshot) => {
-							const childKey = childSnapshot.key;
-							const childData = childSnapshot.val();
-							Object.assign(sortedTodos, {[childKey]: childData});
-						});
-						setTodos(sortedTodos);
-					} else setTodos({})
-					setIsLoading(false);
-				} catch (error) {
-					console.error('Ошибка при получении данных:', error.message);
-					setError(error.message);
-					setIsLoading(false);
-				}
+				},
+			);
+		} else {
+			try {
+				const snapshot = await get(sortedTodosDb);
+				if (snapshot.exists()) {
+					const sortedTodos = {};
+					snapshot.forEach((childSnapshot) => {
+						const childKey = childSnapshot.key;
+						const childData = childSnapshot.val();
+						Object.assign(sortedTodos, { [childKey]: childData });
+					});
+					setTodos(sortedTodos);
+				} else setTodos({});
+				setIsLoading(false);
+			} catch (error) {
+				console.error('Ошибка при получении данных:', error.message);
+				setError(error.message);
+				setIsLoading(false);
 			}
 		}
+	};
 
 	const createTodo = async (payload) => {
 		try {
@@ -89,9 +98,9 @@ export const useData = (order, searchText) => {
 				if (todo.title.includes(searchText)) acc[key] = todo;
 				return acc;
 			}, {});
-			setFilteredTodos(filteredList)
-		};
-	}, [searchText, todos])
+			setFilteredTodos(filteredList);
+		}
+	}, [searchText, todos]);
 
 	return {
 		todos,
